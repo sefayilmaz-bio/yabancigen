@@ -1,0 +1,18 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python verification cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Logs & temporary exports
+*.log
+tmp/

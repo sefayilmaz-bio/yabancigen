@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YabancıGen — HGT & Genomik Ada Tespiti + Evrimsel Ameliyorasyon Stüdyosu</title>
+  <meta name="description" content="Hizalamasız Tetranükleotid (TNF), Karlin Dinükleotid (δ*) ve Evrimsel Ameliyorasyon Zaman Makinesi ile Yatay Gen Transferi (HGT) ve Genomik Ada tespit platformu.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E131B'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%230F766E' stroke-width='5'/%3E%3Cpath d='M32 12 A20 20 0 0 1 50.5 39.5' fill='none' stroke='%23E11D48' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M16.5 44.5 A20 20 0 0 1 13.5 24' fill='none' stroke='%23F59E0B' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%232DD4BF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Editorial Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-cluster">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36">
+              <rect width="40" height="40" rx="10" fill="#0E131B"/>
+              <circle cx="20" cy="20" r="12.5" fill="none" stroke="#0F766E" stroke-width="3.2"/>
+              <path d="M20 7.5 A12.5 12.5 0 0 1 31.6 24.7" fill="none" stroke="#E11D48" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M10.4 27.8 A12.5 12.5 0 0 1 8.5 15" fill="none" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="20" cy="20" r="3" fill="#2DD4BF"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <h1 data-i18n="brandName">YabancıGen</h1>
+              <span class="version-pill mono">HGT · TNF · δ*</span>
+            </div>
+            <p class="brand-tagline" data-i18n="brandTagline">Yatay Gen Transferi (HGT), Genomik Ada Tespiti & Evrimsel Ameliyorasyon Stüdyosu</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="preset-picker">
+            <label for="presetSelect" data-i18n="headerPresetLabel">Bakteriyel Genom</label>
+            <select id="presetSelect" aria-label="Bakteriyel Genom Seçimi"></select>
+          </div>
+
+          <button type="button" class="btn-secondary" id="btnCustomFasta">
+            <span class="btn-icon">+</span>
+            <span data-i18n="btnCustomFasta">Özel FASTA</span>
+          </button>
+
+          <div class="export-dropdown">
+            <button type="button" class="btn-secondary" id="btnExportToggle">
+              <span data-i18n="btnExport">Dışa Aktar</span>
+              <span class="caret">▾</span>
+            </button>
+            <div class="dropdown-menu" id="exportMenu" role="menu">
+              <button type="button" id="exportCsv" role="menuitem" data-i18n="exportCsv">Pencere Profili (.csv)</button>
+              <button type="button" id="exportGff" role="menuitem" data-i18n="exportGff">Genomik Adalar (.gff3)</button>
+              <button type="button" id="exportJson" role="menuitem" data-i18n="exportJson">Tam Adli Rapor (.json)</button>
+            </div>
+          </div>
+
+          <button type="button" class="lang-toggle" id="langToggle" aria-label="Dil Değiştir / Switch Language">
+            <span data-lang="tr" class="active">TR</span>
+            <span data-lang="en">EN</span>
+          </button>
+        </div>
+      </div>
+      <div class="preset-banner">
+        <span class="banner-dot"></span>
+        <p id="presetDesc"></p>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Control Ribbon: Evolutionary Amelioration Time-Machine + Scan Parameters -->
+      <section class="control-ribbon" aria-label="Evrimsel Ameliyorasyon ve Tarama Kontrolleri">
+        <div class="card tm-card">
+          <div class="tm-header">
+            <div>
+              <div class="tm-title-row">
+                <h2 data-i18n="tmTitle">Evrimsel Ameliyorasyon Zaman Makinesi</h2>
+                <span id="tmStateBadge" class="status-pill badge-crimson">Güncel İntegrasyon</span>
+              </div>
+              <p class="card-sub" data-i18n="tmSubtitle">Lawrence &amp; Ochman (PNAS, 1997) — Nötr konak mutasyon sürüklenmesi altında yabancı DNA kamuflajı</p>
+            </div>
+
+            <div class="tm-clock-cluster">
+              <div class="tm-clock">
+                <span id="tmReadout" class="tm-number mono">0</span>
+                <span class="tm-unit mono" data-i18n="tmUnitShort">Myr</span>
+              </div>
+              <div class="tm-buttons">
+                <button type="button" class="btn-primary" id="tmPlayBtn">
+                  <span class="play-icon">▶</span>
+                  <span data-i18n="tmPlay">Zamanı Oynat</span>
+                </button>
+                <button type="button" class="btn-ghost" id="tmResetBtn" data-i18n="tmReset">t = 0 Sıfırla</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tm-slider-zone">
+            <input type="range" id="tmSlider" class="tm-slider" min="0" max="200" step="1" value="0" aria-label="Evrimsel Zaman (Milyon Yıl)">
+            <div class="tm-ticks mono">
+              <span>0 Myr</span>
+              <span>50 Myr</span>
+              <span>100 Myr</span>
+              <span>150 Myr</span>
+              <span>200 Myr</span>
+            </div>
+          </div>
+
+          <div class="tm-rates-strip">
+            <div class="rate-item">
+              <div class="rate-top">
+                <span data-i18n="tmGc3Progress">GC3 (Sessiz 3. Pozisyon)</span>
+                <strong id="tmGc3Val" class="mono">0%</strong>
+              </div>
+              <div class="rate-track"><i id="tmGc3Bar" class="rate-fill gc3" style="width:0%"></i></div>
+            </div>
+            <div class="rate-item">
+              <div class="rate-top">
+                <span data-i18n="tmGc12Progress">GC1/2 (Kodlayıcı)</span>
+                <strong id="tmGc12Val" class="mono">0%</strong>
+              </div>
+              <div class="rate-track"><i id="tmGc12Bar" class="rate-fill gc12" style="width:0%"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card params-card">
+          <h2 data-i18n="paramsTitle">Tarama Parametreleri</h2>
+          <p class="card-sub mono" data-i18n="paramStepInfo">Adım: 150 bp · Hizalamasız TNF + Karlin δ*</p>
+
+          <div class="param-block">
+            <label data-i18n="paramWindow">Kayan Pencere (bp)</label>
+            <div class="seg-group" id="winSizeGroup">
+              <button type="button" data-win="300">300</button>
+              <button type="button" data-win="450">450</button>
+              <button type="button" data-win="600" class="active">600</button>
+              <button type="button" data-win="900">900</button>
+              <button type="button" data-win="1200">1200</button>
+            </div>
+          </div>
+
+          <div class="param-block">
+            <div class="param-label-row">
+              <label for="threshSlider" data-i18n="paramThreshold">Tespit Eşiği (Kompozit Z)</label>
+              <span id="threshVal" class="mono param-value">Z ≥ 1.8</span>
+            </div>
+            <input type="range" id="threshSlider" class="param-slider" min="1.2" max="3.0" step="0.1" value="1.8">
+            <div class="param-ticks mono">
+              <span>1.2</span>
+              <span>1.8</span>
+              <span>2.4</span>
+              <span>3.0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Crisp KPI Instrument Cards -->
+      <section class="kpi-grid" aria-label="Temel Genomik Metrikler">
+        <article class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label" data-i18n="kpiIslandsTitle">Tespit Edilen Yabancı Adalar</span>
+            <span id="kpiIslandsBadge" class="kpi-badge badge-crimson">—</span>
+          </div>
+          <div class="kpi-val-row">
+            <span id="kpiIslandsVal" class="kpi-val mono">0</span>
+          </div>
+          <p id="kpiIslandsSub" class="kpi-sub mono">—</p>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label" data-i18n="kpiHostGcTitle">Konak Çekirdek GC%</span>
+            <span id="kpiHostGcBadge" class="kpi-badge badge-teal">—</span>
+          </div>
+          <div class="kpi-val-row">
+            <span id="kpiHostGcVal" class="kpi-val mono">—</span>
+          </div>
+          <p id="kpiHostGcSub" class="kpi-sub mono">—</p>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label" data-i18n="kpiAlienTitle">Tepe Yabancılık İndeksi</span>
+            <span id="kpiAlienBadge" class="kpi-badge badge-crimson">—</span>
+          </div>
+          <div class="kpi-val-row">
+            <span id="kpiAlienVal" class="kpi-val mono">—</span>
+            <span class="kpi-denom mono">/ 100</span>
+          </div>
+          <p id="kpiAlienSub" class="kpi-sub mono">—</p>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label" data-i18n="kpiKarlinTitle">Maks. Karlin δ* &amp; TNF Sapması</span>
+            <span id="kpiKarlinBadge" class="kpi-badge badge-amber">—</span>
+          </div>
+          <div class="kpi-val-row">
+            <span id="kpiKarlinVal" class="kpi-val mono">—</span>
+          </div>
+          <p id="kpiKarlinSub" class="kpi-sub mono">—</p>
+        </article>
+      </section>
+
+      <!-- Dual Synchronized Dark Obsidian Canvas Stage -->
+      <section class="visual-stage" aria-label="İnteraktif Kromozom Radarı ve Doğrusal Profil">
+        <!-- Left: Circular Chromosome Radar -->
+        <div class="card stage-card radar-card">
+          <div class="stage-head">
+            <div>
+              <h3 data-i18n="radarTitle">Dairesel Kromozom Radarı</h3>
+              <p class="stage-sub" data-i18n="radarSubtitle">Dış Halka: GC% Isı Haritası · Orta Halka: TNF Yabancılık Pikleri · İç Halka: HGT Adaları</p>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="radarCanvas"></canvas>
+            <div id="radarTooltip" class="canvas-tooltip" role="tooltip"></div>
+          </div>
+
+          <div class="stage-footer">
+            <div class="legend-row">
+              <span class="leg-item"><i class="swatch host"></i><span data-i18n="radarLegendHost">Konak Çekirdeği</span></span>
+              <span class="leg-item"><i class="swatch pai"></i><span data-i18n="radarLegendPai">Patojenite Adası (PAI)</span></span>
+              <span class="leg-item"><i class="swatch prophage"></i><span data-i18n="radarLegendProphage">Profaj / Mobil</span></span>
+              <span class="leg-item"><i class="swatch amr"></i><span data-i18n="radarLegendAmr">Antibiyotik Direnci (AMR)</span></span>
+            </div>
+            <p class="stage-hint" data-i18n="radarHint">Koordinat incelemek için gezinin · Seçmek için adaya tıklayın</p>
+          </div>
+        </div>
+
+        <!-- Right: Synchronized Multi-Track Linear Profile -->
+        <div class="card stage-card profile-card">
+          <div class="stage-head">
+            <div>
+              <h3 data-i18n="profileTitle">Senkronize Çok-Katmanlı Genomik Profil</h3>
+              <p class="stage-sub" data-i18n="profileSubtitle">Üst: Kompozit Yabancılık İndeksi (0–100) &amp; Eşik · Alt: Kayan Pencere GC% &amp; Karlin δ*</p>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="profileCanvas"></canvas>
+            <div id="profileTooltip" class="canvas-tooltip" role="tooltip"></div>
+          </div>
+
+          <div class="stage-footer">
+            <div class="legend-row">
+              <span class="leg-item"><i class="line-swatch alien"></i><span data-i18n="profileLegendAlien">Yabancılık İndeksi</span></span>
+              <span class="leg-item"><i class="line-swatch thresh"></i><span data-i18n="profileLegendThresh">Tespit Eşiği</span></span>
+              <span class="leg-item"><i class="line-swatch gc"></i><span data-i18n="profileLegendGc">Pencere GC%</span></span>
+              <span class="leg-item"><i class="line-swatch hostgc"></i><span data-i18n="profileLegendHostGc">Konak Çekirdek GC%</span></span>
+              <span class="leg-item"><i class="line-swatch karlin"></i><span data-i18n="profileLegendKarlin">Karlin δ* (×1000)</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Forensic Inspector + Detected Genomic Islands Table -->
+      <section class="forensic-grid" aria-label="Tespit Edilen Genomik Adalar ve Adli İnceleme">
+        <div class="card table-card">
+          <div class="section-head">
+            <div>
+              <h3 data-i18n="tableTitle">Tespit Edilen Genomik Adalar (HGT Çağrıları)</h3>
+              <p class="card-sub" data-i18n="tableSubtitle">Adli imza karşılaştırması için herhangi bir adaya tıklayın</p>
+            </div>
+          </div>
+
+          <div id="islandsTableWrap" class="table-scroll">
+            <table class="islands-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colId">Ada</th>
+                  <th data-i18n="colClass">Tahmini Sınıf</th>
+                  <th data-i18n="colCoords">Koordinat (bp)</th>
+                  <th data-i18n="colLen">Uzunluk</th>
+                  <th data-i18n="colGc">GC% (ΔGC)</th>
+                  <th data-i18n="colKarlin">Karlin δ*</th>
+                  <th data-i18n="colAlien">Yabancılık</th>
+                  <th data-i18n="colDonor">Tahmini Donör GC%</th>
+                </tr>
+              </thead>
+              <tbody id="islandsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="islandsEmptyState" class="empty-state hidden"></div>
+        </div>
+
+        <div class="card inspector-card">
+          <div class="section-head">
+            <div>
+              <h3 data-i18n="inspectorTitle">Ada Adli İnceleme Paneli</h3>
+              <p class="card-sub" data-i18n="inspectorSubtitle">Seçili yabancı adanın konak çekirdeği ile çok boyutlu imza karşılaştırması</p>
+            </div>
+          </div>
+          <div id="inspectorBody" class="inspector-body"></div>
+        </div>
+      </section>
+
+      <!-- Scientific Methodology & Literature References -->
+      <section class="card methodology-card" aria-label="Bilimsel Metodoloji ve Referanslar">
+        <div class="section-head">
+          <div>
+            <h3 data-i18n="methodSectionTitle">Bilimsel Metodoloji &amp; Biyofiziksel Modeller</h3>
+            <p class="card-sub" data-i18n="methodSectionSub">YabancıGen, dış referans veritabanı gerektirmeden saf dizilim-temelli (alignment-free) kompozisyonel genomik imza algoritmalarını tarayıcıda gerçek zamanlı çalıştırır.</p>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-box">
+            <h4 data-i18n="method1Title">1. 256-mer Tetranükleotid İmzası (TNF)</h4>
+            <p data-i18n="method1Body"></p>
+            <div class="formula-pill mono">d_cos(w, H) = 1 − (p_w · p_H) / (‖p_w‖₂ ‖p_H‖₂)</div>
+          </div>
+          <div class="method-box">
+            <h4 data-i18n="method2Title">2. Karlin Dinükleotid Göreceli Bolluğu (ρ*XY &amp; δ*)</h4>
+            <p data-i18n="method2Body"></p>
+            <div class="formula-pill mono">ρ*XY = f*XY / (f*X · f*Y) · δ* = (1/16) Σ |ρ*XY(w) − ρ*XY(H)|</div>
+          </div>
+          <div class="method-box">
+            <h4 data-i18n="method3Title">3. Evrimsel Ameliyorasyon Zaman Makinesi</h4>
+            <p data-i18n="method3Body"></p>
+            <div class="formula-pill mono">P_mut(t, c) = 1 − exp(−k_amel · r_c · t) · r₃ &gt; r₁ &gt; r₂</div>
+          </div>
+        </div>
+
+        <div class="refs-block">
+          <h4 data-i18n="refsTitle">Temel Literatür Referansları</h4>
+          <ol class="refs-list">
+            <li><strong>Lawrence, J. G., &amp; Ochman, H. (1997).</strong> Amelioration of bacterial genomes: rates of change and exchange. <em>Proceedings of the National Academy of Sciences (PNAS)</em>, 94(20), 10724–10729.</li>
+            <li><strong>Karlin, S., &amp; Burge, C. (1995).</strong> Dinucleotide relative abundance extremes: a genomic signature. <em>Trends in Genetics</em>, 11(7), 283–290.</li>
+            <li><strong>Karlin, S. (2001).</strong> Detecting anomalous gene clusters and pathogenicity islands in diverse bacterial genomes. <em>Trends in Microbiology</em>, 9(7), 335–343; &amp; <em>Current Opinion in Microbiology</em>, 4(5), 559–567.</li>
+            <li><strong>Langille, M. G. I., Hsiao, W. W. L., &amp; Brinkman, F. S. L. (2010).</strong> Detecting genomic islands using bioinformatics approaches. <em>Nature Reviews Microbiology</em>, 8(5), 373–382.</li>
+            <li><strong>Vernikos, G. S., &amp; Parkhill, J. (2006).</strong> Interpolated variable order motifs for identification of horizontally acquired DNA: revisiting the <em>Salmonella</em> pathogenicity islands. <em>Bioinformatics</em>, 22(18), 2196–2203.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p data-i18n="footerNote">YabancıGen · Saf HTML5 / CSS3 / ES6 Modülleri · Sıfır Sunucu Bağımlılığı · Açık Bilim Aracı</p>
+      <div class="footer-links mono">
+        <a href="https://github.com/sefayilmaz-bio/yabancigen" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="https://sefayilmaz-bio.github.io/yabancigen/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Custom FASTA Upload Modal -->
+  <div id="fastaModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fastaModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="fastaModalTitle" data-i18n="modalTitle">Özel DNA / FASTA Dizisi Yükle</h3>
+          <p class="card-sub" data-i18n="modalSubtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="fastaModalClose" aria-label="Kapat">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="fastaNameInput" data-i18n="modalNameLabel">Kayıt / Organizma Adı</label>
+          <input type="text" id="fastaNameInput" data-i18n-placeholder="modalNamePlaceholder" placeholder="Örn. Klinik İzolat Kontig-1">
+        </div>
+
+        <div class="form-field">
+          <div class="field-top-row">
+            <label for="fastaSeqInput" data-i18n="modalSeqLabel">FASTA veya Ham DNA Dizisi (A/C/G/T)</label>
+            <div class="modal-quick-btns">
+              <input type="file" id="fastaFileInput" accept=".fasta,.fa,.fna,.txt" hidden>
+              <button type="button" class="btn-ghost btn-xs" id="fastaFileBtn" data-i18n="modalFileBtn">Dosyadan Yükle (.fasta / .fna / .txt)</button>
+              <button type="button" class="btn-ghost btn-xs" id="fastaSyntheticBtn" data-i18n="modalSyntheticBtn">Sentetik HGT Test Genomunu Doldur (10 kb)</button>
+            </div>
+          </div>
+          <textarea id="fastaSeqInput" rows="8" class="mono" data-i18n-placeholder="modalSeqPlaceholder" placeholder=">Klinik_Izolat_1&#10;ATGCGATCGTAGC..."></textarea>
+          <div id="fastaValidationMsg" class="validation-msg mono"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="fastaCancelBtn" data-i18n="modalCancel">Vazgeç</button>
+        <button type="button" class="btn-primary" id="fastaAnalyzeBtn" disabled data-i18n="modalAnalyze">Genomu Analiz Et</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
